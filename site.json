@@ -1,0 +1,292 @@
+{
+  "_meta": {
+    "version": "2.5.0",
+    "description": "OSINT Username Finder — Sites database with anti-false-positive checkers",
+    "github": "https://raw.githubusercontent.com/YOUR_USERNAME/osint-sites/main/sites.json",
+    "total_sites": 0,
+    "notes": [
+      "errorType: status_code  — CLAIMED si HTTP 2xx, AVAILABLE si code dans errorCode",
+      "errorType: message      — AVAILABLE si errorMsg trouvé dans le body",
+      "useCustomChecker: true  — logique custom dans le bot (non chargée depuis ce fichier)",
+      "requiresContent: true   — vérifie aussi la présence du username dans les balises sémantiques",
+      "IMPORTANT: ne jamais mettre errorType: status_code sans requiresContent sur les sites qui retournent 200 pour tout"
+    ]
+  },
+
+  "sites": {
+
+    "📱 RÉSEAUX SOCIAUX": {
+
+      "Snapchat":    { "url": "https://www.snapchat.com/add/{}", "urlMain": "https://www.snapchat.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_.-]{3,15}$" },
+      "TikTok":      { "url": "https://www.tiktok.com/@{}", "urlMain": "https://www.tiktok.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_.]{1,24}$" },
+      "X (Twitter)": { "url": "https://x.com/{}", "urlMain": "https://x.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_]{1,15}$" },
+      "Pinterest":   { "url": "https://www.pinterest.com/{}/", "urlMain": "https://www.pinterest.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_]{3,30}$" },
+      "Threads":     { "url": "https://www.threads.net/@{}", "urlMain": "https://www.threads.net", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_.]{1,30}$" },
+      "Bluesky":     { "url": "https://bsky.app/profile/{}.bsky.social", "urlMain": "https://bsky.app", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_.-]{3,50}$" },
+      "BeReal":      { "url": "https://bere.al/{}", "urlMain": "https://bere.al", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_]{3,30}$" },
+      "Mastodon":    { "url": "https://mastodon.social/@{}", "urlMain": "https://mastodon.social", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_]{1,30}$" },
+      "Tumblr":      { "url": "https://{}.tumblr.com/", "urlMain": "https://www.tumblr.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9-]{1,32}$" },
+      "VK":          { "url": "https://vk.com/{}", "urlMain": "https://vk.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_.]{5,32}$" },
+      "Telegram":    { "url": "https://t.me/{}", "urlMain": "https://t.me", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_]{5,32}$" },
+      "Parler":      { "url": "https://parler.com/{}", "urlMain": "https://parler.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "Taringa":     { "url": "https://www.taringa.net/{}", "urlMain": "https://www.taringa.net", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_.-]{3,30}$" },
+      "Guilded":     { "url": "https://www.guilded.gg/profile/{}", "urlMain": "https://www.guilded.gg", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" }
+    },
+
+    "🎮 GAMING": {
+
+      "Steam":              { "url": "https://steamcommunity.com/id/{}", "urlMain": "https://steamcommunity.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{2,32}$" },
+      "Twitch":             { "url": "https://www.twitch.tv/{}", "urlMain": "https://www.twitch.tv", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_]{4,25}$" },
+      "Roblox":             { "url": "https://www.roblox.com/user.aspx?username={}", "urlMain": "https://www.roblox.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_]{3,20}$" },
+      "Minecraft":          { "url": "https://api.mojang.com/users/profiles/minecraft/{}", "urlMain": "https://minecraft.net", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_]{3,16}$" },
+      "Chess.com":          { "url": "https://www.chess.com/member/{}", "urlMain": "https://www.chess.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{3,25}$" },
+      "Lichess":            { "url": "https://lichess.org/@/{}", "urlMain": "https://lichess.org", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{2,20}$" },
+      "Speedrun.com":       { "url": "https://www.speedrun.com/user/{}", "urlMain": "https://www.speedrun.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{3,20}$" },
+      "Faceit":             { "url": "https://www.faceit.com/en/players/{}", "urlMain": "https://www.faceit.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{3,20}$" },
+      "Scratch":            { "url": "https://scratch.mit.edu/users/{}", "urlMain": "https://scratch.mit.edu", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{3,20}$" },
+      "itch.io":            { "url": "https://{}.itch.io", "urlMain": "https://itch.io", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9-]{2,25}$" },
+      "Minecraft (NameMC)": { "url": "https://namemc.com/profile/{}", "urlMain": "https://namemc.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_]{3,16}$" },
+      "Xbox Gamertag":      { "url": "https://xboxgamertag.com/search/{}", "urlMain": "https://xboxgamertag.com", "errorType": "message", "errorMsg": ["No gamertag was found"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9 ]{1,15}$" },
+      "GameJolt":           { "url": "https://gamejolt.com/@{}", "urlMain": "https://gamejolt.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "ArtStation":         { "url": "https://www.artstation.com/{}", "urlMain": "https://www.artstation.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_]{3,63}$" },
+      "Modrinth":           { "url": "https://modrinth.com/user/{}", "urlMain": "https://modrinth.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "Curseforge":         { "url": "https://www.curseforge.com/members/{}", "urlMain": "https://www.curseforge.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "Newgrounds":         { "url": "https://{}.newgrounds.com", "urlMain": "https://www.newgrounds.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,20}$" },
+      "Kongregate":         { "url": "https://www.kongregate.com/accounts/{}", "urlMain": "https://www.kongregate.com", "errorType": "message", "errorMsg": ["Sorry, we can't find", "No user"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{3,20}$" },
+      "Hypixel Forums":     { "url": "https://hypixel.net/members/{}/", "urlMain": "https://hypixel.net", "errorType": "message", "errorMsg": ["No member found", "Page not found"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "Second Life":        { "url": "https://my.secondlife.com/{}", "urlMain": "https://secondlife.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_.]{3,31}$" },
+      "Planet Minecraft":   { "url": "https://www.planetminecraft.com/member/{}/", "urlMain": "https://www.planetminecraft.com", "errorType": "message", "errorMsg": ["Page not found", "isn't here"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{3,16}$" }
+    },
+
+    "💻 DEV & TECH": {
+
+      "GitHub":         { "url": "https://github.com/{}", "urlMain": "https://github.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$" },
+      "GitLab":         { "url": "https://gitlab.com/{}", "urlMain": "https://gitlab.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_.][A-Za-z0-9_.-]{1,255}$" },
+      "Gitea":          { "url": "https://gitea.com/{}", "urlMain": "https://gitea.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{2,40}$" },
+      "Hugging Face":   { "url": "https://huggingface.co/{}", "urlMain": "https://huggingface.co", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{2,50}$" },
+      "LeetCode":       { "url": "https://leetcode.com/u/{}/", "urlMain": "https://leetcode.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{3,20}$" },
+      "Codeforces":     { "url": "https://codeforces.com/profile/{}", "urlMain": "https://codeforces.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{3,24}$" },
+      "Codewars":       { "url": "https://www.codewars.com/users/{}", "urlMain": "https://www.codewars.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "Wakatime":       { "url": "https://wakatime.com/@{}", "urlMain": "https://wakatime.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "Docker Hub":     { "url": "https://hub.docker.com/u/{}", "urlMain": "https://hub.docker.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_.-]{4,30}$" },
+      "Hashnode":       { "url": "https://hashnode.com/@{}", "urlMain": "https://hashnode.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "Exercism":       { "url": "https://exercism.org/profiles/{}", "urlMain": "https://exercism.org", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{2,40}$" },
+      "PyPI":           { "url": "https://pypi.org/user/{}/", "urlMain": "https://pypi.org", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_.-]{1,255}$" },
+      "Npm":            { "url": "https://www.npmjs.com/~{}", "urlMain": "https://www.npmjs.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_.-]{1,214}$" },
+      "Kaggle":         { "url": "https://www.kaggle.com/{}", "urlMain": "https://www.kaggle.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "Stack Overflow": { "url": "https://stackoverflow.com/users/{}", "urlMain": "https://stackoverflow.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_.-]{2,30}$" },
+      "Replit":         { "url": "https://replit.com/@{}", "urlMain": "https://replit.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{2,30}$" },
+      "Codecademy":     { "url": "https://www.codecademy.com/profiles/{}", "urlMain": "https://www.codecademy.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "Bitbucket":      { "url": "https://bitbucket.org/{}/", "urlMain": "https://bitbucket.org", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_.-]{1,255}$" },
+      "Dev.to":         { "url": "https://dev.to/{}", "urlMain": "https://dev.to", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_]{2,50}$" },
+      "Codepen":        { "url": "https://codepen.io/{}", "urlMain": "https://codepen.io", "errorType": "message", "errorMsg": ["We couldn\u2019t find that"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{3,50}$" },
+      "HackerNews":     { "url": "https://news.ycombinator.com/user?id={}", "urlMain": "https://news.ycombinator.com", "errorType": "message", "errorMsg": ["No such user."], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,15}$" },
+      "Sourcehut":      { "url": "https://sr.ht/~{}/", "urlMain": "https://sr.ht", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,30}$" },
+      "Codeberg":       { "url": "https://codeberg.org/{}", "urlMain": "https://codeberg.org", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,40}$" },
+      "Launchpad":      { "url": "https://launchpad.net/~{}", "urlMain": "https://launchpad.net", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,32}$" },
+      "HackerRank":     { "url": "https://www.hackerrank.com/profile/{}", "urlMain": "https://www.hackerrank.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,30}$" },
+      "Nuget":          { "url": "https://www.nuget.org/profiles/{}", "urlMain": "https://www.nuget.org", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_.-]{2,64}$" },
+      "Packagist":      { "url": "https://packagist.org/users/{}/", "urlMain": "https://packagist.org", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,64}$" },
+      "RubyGems":       { "url": "https://rubygems.org/profiles/{}", "urlMain": "https://rubygems.org", "errorType": "message", "errorMsg": ["not found", "doesn't exist"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,40}$" },
+      "Hex.pm":         { "url": "https://hex.pm/users/{}", "urlMain": "https://hex.pm", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_]{2,40}$" },
+      "Crates.io":      { "url": "https://crates.io/users/{}", "urlMain": "https://crates.io", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,64}$", "note": "FAUX POSITIF CONNU — requiresContent obligatoire" },
+      "JSFiddle":       { "url": "https://jsfiddle.net/{}/", "urlMain": "https://jsfiddle.net", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,30}$" },
+      "CodeSandbox":    { "url": "https://codesandbox.io/u/{}", "urlMain": "https://codesandbox.io", "errorType": "message", "errorMsg": ["could not be found", "404", "Page Not Found", "user not found"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,30}$", "note": "FAUX POSITIF CONNU — retourne 200 même si inexistant" },
+      "Observable":     { "url": "https://observablehq.com/@{}", "urlMain": "https://observablehq.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,30}$" },
+      "Gist GitHub":    { "url": "https://gist.github.com/{}", "urlMain": "https://gist.github.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$" },
+      "Topcoder":       { "url": "https://profiles.topcoder.com/{}", "urlMain": "https://www.topcoder.com", "errorType": "message", "errorMsg": ["not found", "does not exist", "No profile"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_]{2,15}$", "note": "FAUX POSITIF CONNU — requiresContent obligatoire" },
+      "AtCoder":        { "url": "https://atcoder.jp/users/{}", "urlMain": "https://atcoder.jp", "errorType": "message", "errorMsg": ["No such user", "User not found"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_]{3,16}$" },
+      "SPOJ":           { "url": "https://www.spoj.com/users/{}", "urlMain": "https://www.spoj.com", "errorType": "message", "errorMsg": ["No such user"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_]{3,15}$" },
+      "Terraform":      { "url": "https://registry.terraform.io/namespaces/{}", "urlMain": "https://registry.terraform.io", "errorType": "message", "errorMsg": ["namespace not found", "404", "not found"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,30}$", "note": "FAUX POSITIF CONNU — registry retourne 200 pour tout" },
+      "Vercel":         { "url": "https://vercel.com/{}", "urlMain": "https://vercel.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,48}$" },
+      "Netlify":        { "url": "https://app.netlify.com/teams/{}", "urlMain": "https://netlify.com", "errorType": "message", "errorMsg": ["not found", "Page not found", "404"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,48}$", "note": "FAUX POSITIF CONNU — retourne souvent 200" },
+      "Glitch":         { "url": "https://glitch.com/@{}", "urlMain": "https://glitch.com", "errorType": "message", "errorMsg": ["We couldn't find", "doesn't exist", "Page Not Found"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,30}$" }
+    },
+
+    "🎵 MUSIQUE": {
+
+      "Spotify":      { "url": "https://open.spotify.com/user/{}", "urlMain": "https://www.spotify.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9._-]{3,30}$" },
+      "SoundCloud":   { "url": "https://soundcloud.com/{}", "urlMain": "https://soundcloud.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{3,25}$" },
+      "Last.fm":      { "url": "https://www.last.fm/user/{}", "urlMain": "https://www.last.fm", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{2,15}$" },
+      "Bandcamp":     { "url": "https://{}.bandcamp.com", "urlMain": "https://bandcamp.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9-]{3,63}$" },
+      "Mixcloud":     { "url": "https://www.mixcloud.com/{}/", "urlMain": "https://www.mixcloud.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{2,30}$" },
+      "AudioMack":    { "url": "https://audiomack.com/{}", "urlMain": "https://audiomack.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{2,30}$" },
+      "Freesound":    { "url": "https://freesound.org/people/{}/", "urlMain": "https://freesound.org", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_.-]{3,30}$" },
+      "Audius":       { "url": "https://audius.co/{}", "urlMain": "https://audius.co", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_.-]{3,30}$" },
+      "Reverbnation": { "url": "https://www.reverbnation.com/{}", "urlMain": "https://www.reverbnation.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "Deezer":       { "url": "https://www.deezer.com/en/profile/{}", "urlMain": "https://www.deezer.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[0-9]{3,12}$" },
+      "Beatport":     { "url": "https://www.beatport.com/artist/{}/1", "urlMain": "https://www.beatport.com", "errorType": "message", "errorMsg": ["not found", "artist not found", "404", "Page Not Found"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,50}$", "note": "FAUX POSITIF CONNU — retourne 200 pour artistes inconnus" },
+      "BandLab":      { "url": "https://www.bandlab.com/{}", "urlMain": "https://www.bandlab.com", "errorType": "message", "errorMsg": ["Page not found", "doesn't exist"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_.]{2,30}$" },
+      "Smule":        { "url": "https://www.smule.com/{}", "urlMain": "https://www.smule.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_]{2,30}$" },
+      "Hypeddit":     { "url": "https://hypeddit.com/{}", "urlMain": "https://hypeddit.com", "errorType": "message", "errorMsg": ["not found", "404", "Page Not Found", "doesn't exist"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_.-]{2,30}$", "note": "FAUX POSITIF CONNU" },
+      "Pandora":      { "url": "https://www.pandora.com/profile/{}", "urlMain": "https://www.pandora.com", "errorType": "message", "errorMsg": ["not found", "404", "Page Not Found", "profile not found"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_.]{3,30}$", "note": "FAUX POSITIF CONNU" },
+      "Apple Music":  { "url": "https://music.apple.com/profile/{}", "urlMain": "https://music.apple.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "Anchor.fm":    { "url": "https://anchor.fm/{}", "urlMain": "https://anchor.fm", "errorType": "message", "errorMsg": ["not found", "404", "Page Not Found", "show not found"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,30}$", "note": "FAUX POSITIF CONNU — retourne 200 pour tout" },
+      "JioSaavn":     { "url": "https://www.jiosaavn.com/s/featured/{}", "urlMain": "https://www.jiosaavn.com", "errorType": "message", "errorMsg": ["not found", "404", "Page Not Found"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,50}$", "note": "FAUX POSITIF CONNU — mauvaise URL de profil" },
+      "Amazon Music": { "url": "https://music.amazon.com/profiles/{}", "urlMain": "https://music.amazon.com", "errorType": "message", "errorMsg": ["not found", "404", "profile not found"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_.]{3,30}$", "note": "FAUX POSITIF CONNU" }
+    },
+
+    "🎨 ART & PHOTO": {
+
+      "Behance":     { "url": "https://www.behance.net/{}", "urlMain": "https://www.behance.net", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{2,30}$" },
+      "Dribbble":    { "url": "https://dribbble.com/{}", "urlMain": "https://dribbble.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{2,30}$" },
+      "DeviantArt":  { "url": "https://www.deviantart.com/{}", "urlMain": "https://www.deviantart.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{3,20}$" },
+      "Unsplash":    { "url": "https://unsplash.com/@{}", "urlMain": "https://unsplash.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "VSCO":        { "url": "https://vsco.co/{}/gallery", "urlMain": "https://vsco.co", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_.-]{3,30}$" },
+      "500px":       { "url": "https://500px.com/p/{}", "urlMain": "https://500px.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_.-]{3,30}$" },
+      "Flickr":      { "url": "https://www.flickr.com/people/{}", "urlMain": "https://www.flickr.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9@_.-]{3,64}$" },
+      "Pixiv":       { "url": "https://www.pixiv.net/en/users/{}", "urlMain": "https://www.pixiv.net", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[0-9]{1,10}$" },
+      "Redbubble":   { "url": "https://www.redbubble.com/people/{}/shop", "urlMain": "https://www.redbubble.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,30}$" },
+      "Society6":    { "url": "https://society6.com/{}", "urlMain": "https://society6.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,30}$" },
+      "Pexels":      { "url": "https://www.pexels.com/@{}", "urlMain": "https://www.pexels.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,30}$" },
+      "Pixabay":     { "url": "https://pixabay.com/users/{}/", "urlMain": "https://pixabay.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "SmugMug":     { "url": "https://www.smugmug.com/{}/", "urlMain": "https://www.smugmug.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_]{2,30}$" },
+      "EyeEm":       { "url": "https://www.eyeem.com/u/{}", "urlMain": "https://www.eyeem.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_.-]{3,30}$" },
+      "Dunked":      { "url": "https://dunked.com/{}", "urlMain": "https://dunked.com", "errorType": "message", "errorMsg": ["not found", "404", "Page Not Found", "user not found"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,30}$", "note": "FAUX POSITIF CONNU" },
+      "1x.com":      { "url": "https://1x.com/{}", "urlMain": "https://1x.com", "errorType": "message", "errorMsg": ["not found", "404", "user not found", "Page Not Found"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,30}$", "note": "FAUX POSITIF CONNU" },
+      "Fotki":       { "url": "https://public.fotki.com/{}/", "urlMain": "https://public.fotki.com", "errorType": "message", "errorMsg": ["not found", "404", "user not found", "Page Not Found", "Album not found"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,30}$", "note": "FAUX POSITIF CONNU" },
+      "Zenfolio":    { "url": "https://zenfolio.com/{}", "urlMain": "https://zenfolio.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,30}$" }
+    },
+
+    "📝 BLOG & ÉCRITURE": {
+
+      "Medium":     { "url": "https://medium.com/@{}", "urlMain": "https://medium.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_.-]{3,30}$" },
+      "Substack":   { "url": "https://{}.substack.com", "urlMain": "https://substack.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9-]{3,50}$" },
+      "WordPress":  { "url": "https://{}.wordpress.com", "urlMain": "https://wordpress.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9-]{3,50}$" },
+      "Wattpad":    { "url": "https://www.wattpad.com/user/{}", "urlMain": "https://www.wattpad.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_]{3,30}$" },
+      "Hashnode":   { "url": "https://hashnode.com/@{}", "urlMain": "https://hashnode.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "Ghost":      { "url": "https://{}.ghost.io", "urlMain": "https://ghost.org", "errorType": "message", "errorMsg": ["not found", "404", "This site can", "ERR_", "This blog does not"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9-]{2,32}$", "note": "FAUX POSITIF CONNU — ghost.io retourne 200 avec page par défaut" },
+      "Bearblog":   { "url": "https://{}.bearblog.dev", "urlMain": "https://bearblog.dev", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9-]{2,32}$" },
+      "Buttondown": { "url": "https://buttondown.email/{}", "urlMain": "https://buttondown.email", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,30}$" },
+      "Mirror.xyz": { "url": "https://mirror.xyz/{}", "urlMain": "https://mirror.xyz", "errorType": "message", "errorMsg": ["not found", "404", "Page Not Found"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_.]{2,50}$" },
+      "Paragraph.xyz": { "url": "https://paragraph.xyz/@{}", "urlMain": "https://paragraph.xyz", "errorType": "message", "errorMsg": ["not found", "404", "Page Not Found"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_.]{2,50}$", "note": "FAUX POSITIF CONNU" },
+      "Blogger":    { "url": "https://{}.blogspot.com", "urlMain": "https://www.blogger.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9-]{2,40}$" },
+      "LiveJournal":{ "url": "https://{}.livejournal.com", "urlMain": "https://www.livejournal.com", "errorType": "message", "errorMsg": ["No such journal"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{3,15}$" },
+      "WriteFreely":{ "url": "https://write.as/{}", "urlMain": "https://write.as", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,30}$" }
+    },
+
+    "🎬 VIDÉO": {
+
+      "Vimeo":       { "url": "https://vimeo.com/{}", "urlMain": "https://vimeo.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "Dailymotion": { "url": "https://www.dailymotion.com/{}", "urlMain": "https://www.dailymotion.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "Odysee":      { "url": "https://odysee.com/@{}", "urlMain": "https://odysee.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "Rumble":      { "url": "https://rumble.com/user/{}", "urlMain": "https://rumble.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "Kick":        { "url": "https://kick.com/{}", "urlMain": "https://kick.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{3,25}$" }
+    },
+
+    "💬 FORUMS & COMMUNAUTÉS": {
+
+      "Reddit":        { "url": "https://www.reddit.com/user/{}", "urlMain": "https://www.reddit.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{3,20}$" },
+      "ProductHunt":   { "url": "https://www.producthunt.com/@{}", "urlMain": "https://www.producthunt.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "Disqus":        { "url": "https://disqus.com/by/{}/", "urlMain": "https://disqus.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "Quora":         { "url": "https://www.quora.com/profile/{}", "urlMain": "https://www.quora.com", "errorType": "message", "errorMsg": ["PageNotFoundError"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9-]{3,50}$" },
+      "Lobsters":      { "url": "https://lobste.rs/u/{}", "urlMain": "https://lobste.rs", "errorType": "message", "errorMsg": ["The page you\u2019re looking for"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,20}$" },
+      "Lemmy":         { "url": "https://lemmy.world/u/{}", "urlMain": "https://lemmy.world", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_.-]{3,60}$" },
+      "Discourse":     { "url": "https://meta.discourse.org/u/{}", "urlMain": "https://meta.discourse.org", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_.-]{3,20}$" },
+      "XDA Forums":    { "url": "https://forum.xda-developers.com/member.php?username={}", "urlMain": "https://forum.xda-developers.com", "errorType": "message", "errorMsg": ["No member found", "invalid user"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_.-]{3,25}$" },
+      "Nairaland":     { "url": "https://www.nairaland.com/{}", "urlMain": "https://www.nairaland.com", "errorType": "message", "errorMsg": ["Unknown member"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "Battlefy":      { "url": "https://battlefy.com/users/{}", "urlMain": "https://battlefy.com", "errorType": "message", "errorMsg": ["not found", "404", "user not found"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$", "note": "FAUX POSITIF CONNU — retourne 200 pour tout" },
+      "Esportal":      { "url": "https://esportal.com/en/user/{}", "urlMain": "https://esportal.com", "errorType": "message", "errorMsg": ["not found", "404", "user not found", "Page Not Found"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$", "note": "FAUX POSITIF CONNU" }
+    },
+
+    "💼 PROFESSIONNEL": {
+
+      "AngelList":     { "url": "https://angel.co/u/{}", "urlMain": "https://angel.co", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,40}$" },
+      "Fiverr":        { "url": "https://www.fiverr.com/{}", "urlMain": "https://www.fiverr.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_]{3,30}$" },
+      "Freelancer":    { "url": "https://www.freelancer.com/u/{}", "urlMain": "https://www.freelancer.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "Researchgate":  { "url": "https://www.researchgate.net/profile/{}", "urlMain": "https://www.researchgate.net", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{3,60}$" },
+      "About.me":      { "url": "https://about.me/{}", "urlMain": "https://about.me", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_.-]{3,30}$" },
+      "Keybase":       { "url": "https://keybase.io/{}", "urlMain": "https://keybase.io", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_]{2,16}$" },
+      "Linktree":      { "url": "https://linktr.ee/{}", "urlMain": "https://linktr.ee", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_]{3,32}$" },
+      "Clarity.fm":    { "url": "https://clarity.fm/{}", "urlMain": "https://clarity.fm", "errorType": "message", "errorMsg": ["not found", "404", "Page Not Found", "user not found", "page doesn"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,50}$", "note": "FAUX POSITIF CONNU" },
+      "Codementor":    { "url": "https://www.codementor.io/@{}", "urlMain": "https://www.codementor.io", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,30}$" },
+      "Toptal":        { "url": "https://www.toptal.com/{}", "urlMain": "https://www.toptal.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{3,50}$" },
+      "Malt":          { "url": "https://www.malt.fr/profile/{}", "urlMain": "https://www.malt.fr", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{3,50}$" }
+    },
+
+    "🛒 E-COMMERCE": {
+
+      "Etsy":       { "url": "https://www.etsy.com/people/{}", "urlMain": "https://www.etsy.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{3,20}$" },
+      "eBay":       { "url": "https://www.ebay.com/usr/{}", "urlMain": "https://www.ebay.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{3,64}$" },
+      "Ko-fi":      { "url": "https://ko-fi.com/{}", "urlMain": "https://ko-fi.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "Patreon":    { "url": "https://www.patreon.com/{}", "urlMain": "https://www.patreon.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_]{3,30}$" },
+      "Gumroad":    { "url": "https://app.gumroad.com/{}", "urlMain": "https://gumroad.com", "errorType": "message", "errorMsg": ["Page not found"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "Poshmark":   { "url": "https://poshmark.com/closet/{}", "urlMain": "https://poshmark.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_]{3,20}$" },
+      "Depop":      { "url": "https://www.depop.com/{}", "urlMain": "https://www.depop.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_]{2,30}$" },
+      "Vinted":     { "url": "https://www.vinted.fr/member/{}", "urlMain": "https://www.vinted.fr", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{3,20}$" },
+      "Grailed":    { "url": "https://www.grailed.com/{}", "urlMain": "https://www.grailed.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "Walmart":    { "url": "https://www.walmart.com/seller/{}", "urlMain": "https://www.walmart.com", "errorType": "message", "errorMsg": ["not found", "404", "Page Not Found", "seller not found"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,50}$", "note": "FAUX POSITIF CONNU" },
+      "Storenvy":   { "url": "https://www.storenvy.com/stores/{}", "urlMain": "https://www.storenvy.com", "errorType": "message", "errorMsg": ["not found", "404", "store not found", "Page Not Found"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,30}$", "note": "FAUX POSITIF CONNU" },
+      "Temu":       { "url": "https://www.temu.com/store-{}.html", "urlMain": "https://www.temu.com", "errorType": "message", "errorMsg": ["not found", "404", "store not found", "Page Not Found"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,50}$", "note": "FAUX POSITIF CONNU — URL incorrecte pour username texte" },
+      "OpenSea":    { "url": "https://opensea.io/{}", "urlMain": "https://opensea.io", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,50}$" },
+      "Redbubble":  { "url": "https://www.redbubble.com/people/{}/shop", "urlMain": "https://www.redbubble.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,30}$" },
+      "Bonanza":    { "url": "https://www.bonanza.com/booths/{}", "urlMain": "https://www.bonanza.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_]{3,30}$" }
+    },
+
+    "📚 LIVRES & MÉDIAS": {
+
+      "Goodreads":    { "url": "https://www.goodreads.com/{}", "urlMain": "https://www.goodreads.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "MyAnimeList":  { "url": "https://myanimelist.net/profile/{}", "urlMain": "https://myanimelist.net", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{2,16}$" },
+      "AniList":      { "url": "https://anilist.co/user/{}", "urlMain": "https://anilist.co", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_]{2,20}$" },
+      "Letterboxd":   { "url": "https://letterboxd.com/{}", "urlMain": "https://letterboxd.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{2,15}$" },
+      "Kitsu":        { "url": "https://kitsu.io/users/{}", "urlMain": "https://kitsu.io", "errorType": "message", "errorMsg": ["not found", "404", "user not found", "Page Not Found"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,30}$", "note": "FAUX POSITIF CONNU — retourne 200 pour tout" },
+      "StoryGraph":   { "url": "https://app.thestorygraph.com/profile/{}", "urlMain": "https://app.thestorygraph.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,30}$" },
+      "LibraryThing": { "url": "https://www.librarything.com/profile/{}", "urlMain": "https://www.librarything.com", "errorType": "message", "errorMsg": ["not found", "doesn't exist"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,30}$" },
+      "Quotev":       { "url": "https://www.quotev.com/{}", "urlMain": "https://www.quotev.com", "errorType": "message", "errorMsg": ["not found", "doesn't exist"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,30}$" },
+      "Archive of Our Own": { "url": "https://archiveofourown.org/users/{}/profile", "urlMain": "https://archiveofourown.org", "errorType": "message", "errorMsg": ["Sorry, we couldn", "No Results Found"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,40}$" },
+      "Wattpad":      { "url": "https://www.wattpad.com/user/{}", "urlMain": "https://www.wattpad.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_]{3,30}$" }
+    },
+
+    "🌐 DIVERS": {
+
+      "Gravatar":      { "url": "https://en.gravatar.com/{}", "urlMain": "https://gravatar.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "Bento":         { "url": "https://bento.me/{}", "urlMain": "https://bento.me", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "Imgur":         { "url": "https://imgur.com/user/{}", "urlMain": "https://imgur.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "Openstreetmap": { "url": "https://www.openstreetmap.org/user/{}", "urlMain": "https://www.openstreetmap.org", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_.-]{3,255}$" },
+      "Wikipedia":     { "url": "https://en.wikipedia.org/wiki/User:{}", "urlMain": "https://en.wikipedia.org", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_.]{3,50}$" },
+      "Carrd":         { "url": "https://{}.carrd.co", "urlMain": "https://carrd.co", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9-]{3,32}$" },
+      "Archive.org":   { "url": "https://archive.org/details/@{}", "urlMain": "https://archive.org", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_.-]{3,50}$" },
+      "Quizlet":       { "url": "https://quizlet.com/{}", "urlMain": "https://quizlet.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "Duolingo":      { "url": "https://www.duolingo.com/profile/{}", "urlMain": "https://www.duolingo.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{2,30}$" },
+      "Polarsteps":    { "url": "https://www.polarsteps.com/{}", "urlMain": "https://www.polarsteps.com", "errorType": "message", "errorMsg": ["not found", "404", "user not found", "Page Not Found"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,30}$", "note": "FAUX POSITIF CONNU" },
+      "Mewe":          { "url": "https://mewe.com/i/{}", "urlMain": "https://mewe.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9._-]{3,30}$" },
+      "Hubzilla":      { "url": "https://hubzilla.org/profile/{}", "urlMain": "https://hubzilla.org", "errorType": "message", "errorMsg": ["not found", "404", "user not found"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_.]{3,30}$", "note": "FAUX POSITIF CONNU" },
+      "Misskey":       { "url": "https://misskey.io/@{}", "urlMain": "https://misskey.io", "errorType": "message", "errorMsg": ["not found", "404", "user not found", "Page Not Found"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_]{2,30}$", "note": "FAUX POSITIF CONNU" },
+      "Calckey":       { "url": "https://calckey.social/@{}", "urlMain": "https://calckey.social", "errorType": "message", "errorMsg": ["not found", "404", "user not found", "Page Not Found"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_]{2,30}$", "note": "FAUX POSITIF CONNU" },
+      "BookWyrm":      { "url": "https://bookwyrm.social/user/{}", "urlMain": "https://bookwyrm.social", "errorType": "message", "errorMsg": ["not found", "404", "user not found"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,30}$", "note": "FAUX POSITIF CONNU" },
+      "Funkwhale":     { "url": "https://open.audio/@{}", "urlMain": "https://open.audio", "errorType": "message", "errorMsg": ["not found", "404", "user not found"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_]{2,30}$", "note": "FAUX POSITIF CONNU" },
+      "iNaturalist":   { "url": "https://www.inaturalist.org/people/{}", "urlMain": "https://www.inaturalist.org", "errorType": "message", "errorMsg": ["Page not found", "No user"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{2,30}$" }
+    },
+
+    "❤️ RENCONTRES": {
+
+      "OkCupid":       { "url": "https://www.okcupid.com/profile/{}", "urlMain": "https://www.okcupid.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "Badoo":         { "url": "https://badoo.com/profile/{}", "urlMain": "https://badoo.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "Tagged":        { "url": "https://www.tagged.com/profile.html?uid={}", "urlMain": "https://www.tagged.com", "errorType": "message", "errorMsg": ["User not found", "This profile"], "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" }
+    },
+
+    "🔞 ADULTE": {
+
+      "OnlyFans":   { "url": "https://onlyfans.com/{}", "urlMain": "https://onlyfans.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_.-]{1,50}$" },
+      "Fansly":     { "url": "https://fansly.com/{}", "urlMain": "https://fansly.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_.-]{1,50}$" },
+      "Chaturbate": { "url": "https://chaturbate.com/{}/", "urlMain": "https://chaturbate.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_]{3,20}$" },
+      "ManyVids":   { "url": "https://www.manyvids.com/Profile/{}/", "urlMain": "https://www.manyvids.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "Pornhub":    { "url": "https://www.pornhub.com/users/{}", "urlMain": "https://www.pornhub.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "AVN Stars":  { "url": "https://stars.avn.com/{}", "urlMain": "https://stars.avn.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_.-]{3,30}$" },
+      "xVideos":    { "url": "https://www.xvideos.com/profiles/{}", "urlMain": "https://www.xvideos.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "xHamster":   { "url": "https://xhamster.com/users/{}", "urlMain": "https://xhamster.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" }
+    },
+
+    "🏃 SPORT": {
+
+      "Untappd":      { "url": "https://untappd.com/user/{}", "urlMain": "https://untappd.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_]{3,25}$" },
+      "Strava":       { "url": "https://www.strava.com/athletes/{}", "urlMain": "https://www.strava.com", "useCustomChecker": true, "regexCheck": "^[0-9]{3,12}$" },
+      "Garmin Connect":{ "url": "https://connect.garmin.com/modern/profile/{}", "urlMain": "https://connect.garmin.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_@.-]{3,50}$" },
+      "Zwift":        { "url": "https://www.zwift.com/athlete/{}", "urlMain": "https://www.zwift.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "MyFitnessPal": { "url": "https://www.myfitnesspal.com/profile/{}", "urlMain": "https://www.myfitnesspal.com", "useCustomChecker": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "Komoot":       { "url": "https://www.komoot.com/user/{}", "urlMain": "https://www.komoot.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "AllTrails":    { "url": "https://www.alltrails.com/members/{}", "urlMain": "https://www.alltrails.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" },
+      "MapMyRun":     { "url": "https://www.mapmyrun.com/profile/{}", "urlMain": "https://www.mapmyrun.com", "errorType": "status_code", "errorCode": 404, "requiresContent": true, "regexCheck": "^[A-Za-z0-9_-]{3,30}$" }
+    }
+  }
+}
